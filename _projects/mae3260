@@ -1,3 +1,11 @@
+---
+layout: project
+title: Analysis of Functions
+description: Class project with Graphs
+technologies: [MATLAB, python]
+image: /assets/images/function-graph.png
+---
+
 The Boat That Conquers The Seven Seas
 This project explores the dynamics and control of an autonomous boat based on Cornell AutoBoat's 2026 vessel, Scooby. My individual contribution focuses on creating the ODE and Transfer Functions of the boat's holonomic movement.
 
