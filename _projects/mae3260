@@ -6,4 +6,4 @@ title: MAE 3260
 The Boat That Conquers The Seven Seas
 This project explores the dynamics and control of an autonomous boat based on Cornell AutoBoat's 2026 vessel, Scooby. My individual contribution focuses on creating the ODE and Transfer Functions of the boat's holonomic movement.
 
-<iframe src="{{ '/MAE3260_Final_Report-2.pdf' | relative_url }}" width="100%" height="800px"></iframe>
+<iframe src="{{ '/MAE3260_Final_Report-3.pdf' | relative_url }}" width="100%" height="800px"></iframe>
