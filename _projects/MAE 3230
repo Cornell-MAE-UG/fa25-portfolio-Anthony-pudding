@@ -1,7 +1,9 @@
 ---
 layout: project
-title: MAE 32630
+title: MAE 3230
 ---
+
+This is my MAE 3230 group project where I work along with 4 other people to teardown a lawnmower and study specifically the carburetor. The first video below is a teardown of the lawnmower and its engine. The second video is us explaining how the parts of the lawnmower work and how they relate to what we learned in MAE 3230. For my role, I explained how the carburetor works with the rest of the systems in the lawnmower and why it is used in a lawnmower. Michelle worked on explaining how the valves work and what they do. Adam worked on explaining the modeling and how the flow in the carburetor works. Madeline worked on explaining the Bernoulli equation and the mass balance with quantitative values for the lawnmower we took apart. Finally, Hillary worked on explaining the effects of Reynolds number separation and why the exit is smaller than the inlet. We all worked together on taking apart the lawnmower throughout the span of around one week.
 
 <iframe width="100%" height="450" src="https://www.youtube.com/embed/MSFaRAhKVgU" title="Project video" frameborder="0" allowfullscreen></iframe>
 <iframe width="100%" height="450" src="https://www.youtube.com/embed/L08Oo2rsRmI" title="Project video" frameborder="0" allowfullscreen></iframe>
