@@ -77,13 +77,11 @@ c = h / 2 = 0.225 in<br>
 </div>
 
 <figure style="text-align: center; margin: 24px 0;">
-<img src="{{ '/assets/images/baseline-total-deformation.png' | relative_url }}" alt="FEM total deflection contour" style="max-width: 100%; border-radius: 12px;">
-<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 1: FEM total deflection contour</figcaption>
+<img src="{{ '/assets/images/Baseline-total-deformation.png' | relative_url }}" alt="Figure 1: FEM total deflection contour" style="max-width: 100%; border-radius: 12px;">
 </figure>
 
 <figure style="text-align: center; margin: 24px 0;">
-<img src="{{ '/assets/images/baseline-normalstress.png' | relative_url }}" alt="FEM normal stress contour" style="max-width: 100%; border-radius: 12px;">
-<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 2: FEM normal stress contour</figcaption>
+<img src="{{ '/assets/images/baseline-normalstress.png' | relative_url }}" alt="Figure 2: FEM normal stress contour" style="max-width: 100%; border-radius: 12px;">
 </figure>
 
 <h3 align="center"># 2. Redesign</h3>
