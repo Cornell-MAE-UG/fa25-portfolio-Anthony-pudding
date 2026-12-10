@@ -38,13 +38,81 @@ Final design: 7075-T73 Aluminum, L = 24 in, h = 0.40 in, b = 1.75 in
 
 <table class="card-table">
 <tr><th>Parameters</th><th>Symbol</th><th>Numbers</th></tr>
-<tr><td>Material</td><td>≥N/A</td><td>M42 Steel</td></tr>
-<tr><td>Torque</td><td>≥T</td><td>600 in-ibf</td></tr>
-<tr><td>Handle Length</td><td>≥L</td><td>16 in</td></tr>
-<tr><td>Width</td><td>≥h</td><td>0.45 in</td></tr>
-<tr><td>Thickness</td><td>≥b</td><td>0.5 in</td></tr>
-<tr><td>Young's Modulus</td><td>≥E</td><td>32 * 10^6 psi</td></tr>
-<tr><td>Poisson's Ratio</td><td>≥v</td><td>0.29</td></tr>
+<tr><td>Material</td><td>N/A</td><td>M42 Steel</td></tr>
+<tr><td>Torque</td><td>T</td><td>600 in-ibf</td></tr>
+<tr><td>Handle Length</td><td>L</td><td>16 in</td></tr>
+<tr><td>Width</td><td>h</td><td>0.45 in</td></tr>
+<tr><td>Thickness</td><td>b</td><td>0.5 in</td></tr>
+<tr><td>Young's Modulus</td><td>E</td><td>32 * 10^6 psi</td></tr>
+<tr><td>Poisson's Ratio</td><td>v</td><td>0.29</td></tr>
+</table>
+
+<h4>Applied Force</h4>
+<p>The applied force is calculated from the rated torque and the distance from the drive to the load point.</p>
+<div class="eq-card">
+T = FL<br>
+F = T / L<br>
+F = 600 / 24<br>
+<b>F = 25 lbf</b>
+</div>
+
+<h4>Maximum Normal Stress</h4>
+<p>The maximum bending moment occurs at the fixed end of the cantilever beam.</p>
+<div class="eq-card">
+M<sub>max</sub> = FL<br>
+M<sub>max</sub> = 25 × 24<br>
+<b>M<sub>max</sub> = 600 in-lbf</b>
+</div>
+<p>For a rectangular cross-section, the second moment of area is:</p>
+<div class="eq-card">
+I = bh<sup>3</sup> / 12<br>
+I = (1.75 × 0.40<sup>3</sup>) / 12<br>
+<b>I = 0.009333 in<sup>4</sup></b>
+</div>
+<p>Using the flexure formula, the maximum normal stress is:</p>
+<div class="eq-card">
+σ<sub>max</sub> = M<sub>max</sub>c / I<br>
+c = h / 2 = 0.200 in<br>
+σ<sub>max</sub> = (600 × 0.200) / 0.009333<br>
+<b>σ<sub>max</sub> = 12.86 ksi</b>
+</div>
+
+<h4>Load-Point Deflection</h4>
+<p>The load-point deflection is calculated using the cantilever beam deflection equation for an end load.</p>
+<div class="eq-card">
+δ = FL<sup>3</sup> / (3EI)<br>
+δ = (25 × 24<sup>3</sup>) / (3 × 10,250,000 × 0.009333)<br>
+<b>δ = 1.20 in</b>
+</div>
+
+<h4>Safety Factors</h4>
+<p>Each safety factor compares a material limit from Granta to the stress or stress intensity in the beam.</p>
+<div class="eq-card">
+X<sub>o</sub> = S<sub>y</sub> / σ<sub>max</sub> = 43.9 / 12.86 = <b>3.41</b><br>
+K = 1.12 σ<sub>max</sub> √(πa) = 1.12 × 12.86 × √(π × 0.04) = 5.10 ksi√in<br>
+X<sub>K</sub> = K<sub>IC</sub> / K = 18.6 / 5.10 = <b>3.64</b><br>
+X<sub>S</sub> = S<sub>f</sub> / σ<sub>max</sub> = 21.8 / 12.86 = <b>1.70</b>
+</div>
+
+<h4>Weight and Cost</h4>
+<div class="eq-card">
+W = ρbhL = 0.101 × 1.75 × 0.40 × 24 = <b>1.70 lb</b><br>
+Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
+</div>
+
+<h4>Summary of Hand Calculation Results</h4>
+<table class="card-table">
+<tr><th>Parameter</th><th>Calculated Result</th></tr>
+<tr><td>Applied force</td><td>25 lbf</td></tr>
+<tr><td>Maximum bending moment</td><td>600 in-lbf</td></tr>
+<tr><td>Second moment of area</td><td>0.009333 in<sup>4</sup></td></tr>
+<tr><td>Maximum normal stress</td><td>12.86 ksi</td></tr>
+<tr><td>Load-point deflection</td><td>1.20 in</td></tr>
+<tr><td>Static safety factor</td><td>3.41</td></tr>
+<tr><td>Crack growth safety factor</td><td>3.64</td></tr>
+<tr><td>Fatigue safety factor</td><td>1.70</td></tr>
+<tr><td>Weight</td><td>1.70 lb</td></tr>
+<tr><td>Material cost</td><td>$4.62</td></tr>
 </table>
 
 <table class="card-table">
@@ -76,133 +144,3 @@ S<sub>new design</sub> = 1.20 / 600<br>
 <b>S<sub>new design</sub> = 0.002000 in/(in·lbf)</b>
 </div>
 
-Design A is about 185% more sensitive than the baseline.
-> [!NOTE]
-> Cantilever model: F = T/L, I = bh³/12, δ = FL³/(3EI), σ = Mc/I, K = 1.12 σ √(πa)
-
-## 2.2 Results
-
-| Quantity | Hand calculation | FEM (ANSYS) |
-|:---|:---:|:---:|
-| Load point deflection | 0.421 in | *[fill in]* |
-| Max normal stress | 35.56 ksi | *[fill in]* |
-| X_o | 10.4 | |
-| X_K | 1.06 | |
-| X_S | 4.22 | |
-
-> [!WARNING]
-> The baseline **fails** two requirements: deflection (0.421 in < 1 in) and crack growth (X_K = 1.06 < 2).
-
-## 2.3 Questions
-
-| # | Question | Answer |
-|:-:|:---|:---|
-| 1 | How do FEM and hand-calculated maximum normal stress compare? If they differ, why? | *[write after FEM run]* |
-| 2 | How do FEM and hand-calculated displacements compare? If they differ, why? | *[write after FEM run]* |
-
----
-
-# 3. Final Design (Design A)
-
-## 3.1 Geometry
-
-| Dimension | Value |
-|:---|:---:|
-| Length L (drive center to load point) | **24 in** |
-| Width in the bending plane, h | **0.40 in** |
-| Thickness, b | **1.75 in** |
-| Drive | 3/8 in square |
-| Root fillet at drive junction | ≈ 0.25 in |
-
-*[add CAD images showing all key dimensions]*
-
-## 3.2 Material: 7075 Aluminum
-
-| Property | Granta range | Value used |
-|:---|:---:|:---:|
-| Young's modulus | 10 – 10.5 Msi | 10.25 Msi |
-| Poisson's ratio | 0.33 – 0.343 | 0.335 |
-| Yield strength | 43.9 – 65 ksi | 43.9 ksi (min) |
-| Fracture toughness K_IC | 18.6 – 19.6 ksi√in | 18.6 ksi√in (min) |
-| Fatigue strength (10⁷ cycles, R = −1) | 21.8 – 23.2 ksi | 21.8 ksi (min) |
-| Density | 0.100 – 0.102 lb/in³ | 0.101 lb/in³ |
-| Price | $2.57 – $2.87 /lb | $2.72 /lb |
-
-<sub>Minimum strength values are used as a conservative choice. The 10⁷-cycle fatigue strength is used as a conservative stand-in for the 10⁵-cycle requirement.</sub>
-
-## 3.3 Hand Calculations
-
-| Step | Quantity | Formula | Substitution | Result |
-|:-:|:---|:---|:---|:---:|
-| 1 | Force at load point | F = M/L | 600 / 24 | **25 lbf** |
-| 2 | Moment of inertia | I = bh³/12 | 1.75 × 0.40³ / 12 | **0.009333 in⁴** |
-| 3 | Deflection | δ = FL³/(3EI) | 25 × 24³ / (3 × 10.25×10⁶ × 0.009333) | **1.20 in** |
-| 4 | Maximum stress | σ = Mc/I | 600 × 0.20 / 0.009333 | **12.86 ksi** |
-| 5 | Static safety factor | X_o = S_y/σ | 43.9 / 12.86 | **3.41** |
-| 6 | Stress intensity | K = 1.12 σ √(πa) | 1.12 × 12.86 × √(π × 0.04) | **5.10 ksi√in** |
-| 7 | Crack growth safety factor | X_K = K_IC/K | 18.6 / 5.10 | **3.64** |
-| 8 | Fatigue safety factor | X_S = S_f/σ | 21.8 / 12.86 | **1.70** |
-| 9 | Weight | W = ρbhL | 0.101 × 1.75 × 0.40 × 24 | **1.70 lb** |
-| 10 | Cost | W × price | 1.70 × $2.72 | **$4.62** |
-
-## 3.4 FEM Analysis
-
-| Item | Description |
-|:---|:---|
-| CAD | Built in Fusion, imported into ANSYS *[add images]* |
-| Boundary condition | Clamped over the upper 0.4 in of the drive |
-| Load | Lateral force F = T/L = 25 lbf at the load point (equivalent to 600 in-lbf) |
-| Diagram | *[add load and BC diagram]* |
-| Contour plot | *[add maximum normal stress contour]* |
-
-## 3.5 Results vs. Requirements
-
-| Requirement | Target | Hand calc | FEM | Pass |
-|:---|:---:|:---:|:---:|:---:|
-| Deflection | ≥ 1 in | 1.20 in | *[fill in]* | ✅ (hand) |
-| X_o | ≥ 2 | 3.41 | *[fill in]* | ✅ (hand) |
-| X_K | ≥ 2 | 3.64 | *[fill in]* | ✅ (hand) |
-| X_S | ≥ 1.5 | 1.70 | *[fill in]* | ✅ (hand) |
-| Max normal stress | — | 12.86 ksi | *[fill in]* | — |
-
-> [!TIP]
-> Fatigue controls this design: X_S has the thinnest margin. If FEM shows a stress concentration at the drive junction, check X_S first.
-
-## 3.6 Economic and Environmental Summary
-
-| Factor | Value |
-|:---|:---:|
-| Weight | 1.70 lb |
-| Material cost | $4.62 (range $4.36 – $4.87) |
-| Recyclable | *[from Granta]* |
-| Fresh water corrosion resistance | *[from Granta]* |
-| Machinability | *[from Granta]* |
-
-## 3.7 Assumptions
-
-| # | Assumption |
-|:-:|:---|
-| 1 | Cantilever (Euler–Bernoulli) beam; shear deformation and drive flexibility neglected |
-| 2 | Peak stress is nominal; no stress concentration in the hand calculation |
-| 3 | Fatigue strength taken at 10⁷ cycles as a conservative value for 10⁵ cycles |
-| 4 | Load is a pure transverse force applied 24 in from the drive center |
-
----
-
-# 4. Reflection
-
-| # | Question | Response |
-|:-:|:---|:---|
-| 1 | What other environmental, economic, safety or aesthetic factors would you consider in a product you would manufacture and sell? | *[your answer]* |
-| 2 | What additional information, knowledge and skills would you need to fully design, cost and manufacture this wrench? | *[your answer]* |
-| 3 | Beyond Google and AI, how would you acquire that knowledge and where would you find it? | *[your answer]* |
-| 4 | Why is lifelong learning essential for engineers, and how will you approach it? | *[your answer]* |
-
----
-
-# 5. Files
-
-| File | Description |
-|:---|:---|
-| `wrench_design.py` | Hand-calculation design script: baseline validation and material sweep |
-| `uniform_design.py` | Uniform-bar design search using Granta values |
