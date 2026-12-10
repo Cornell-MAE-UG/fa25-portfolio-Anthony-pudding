@@ -86,6 +86,16 @@ c = h / 2 = 0.225 in<br>
 <figcaption style="font-size: 14px; color: #5c6f6a;">Figure 2: FEM normal stress contour</figcaption>
 </figure>
 
+<table class="card-table">
+<tr><th>Parameters</th><th>FEM</th><th>Hand-Calculation</th><th>Difference</th></tr>
+<tr><td>Max Deflection</td><td>0.465 in</td><td>0.421 in</td><td>+10.5%</td></tr>
+<tr><td>Nominal bending stress</td><td>37.72 ksi</td><td>35.6 ksi</td><td>+6.0%</td></tr>
+</table>
+
+<br>For stress, the FEM stress was 6.0% higher than the hand value. Beam theory assumes a perfectly rigid fixed end and ignores the geometry of the drive, while the FEM includes the drive block, the partial clamp, and local stress disturbance at the junction. The part near the root being bigger would also have gotten use a clsoer value to the hand calculated value. 
+
+<br>For displacement, the FEM deflection was 10.5% larger than the hand value. The hand calculation assumes a rigid fixed end, but in the FEM the drive and the junction are compliant and the bar rotates slightly at the root, which adds tip deflection. Shear deformation was a negligible contribution.
+
 <h3 align="center"># 2. Redesign</h3>
 
 <h4>Maximum Normal Stress</h4>
