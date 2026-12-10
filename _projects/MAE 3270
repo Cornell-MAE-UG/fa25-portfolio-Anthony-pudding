@@ -101,6 +101,7 @@ c = h / 2 = 0.200 in<br>
 δ = FL<sup>3</sup> / (3EI)<br>
 δ = (25 × 24<sup>3</sup>) / (3 × 10,250,000 × 0.009333)<br>
 <b>δ = 1.20 in</b>
+<p>We achieved our requirement of more than 1 in deflection</p>
 </div>
 
 <h4>Safety Factors</h4>
@@ -109,6 +110,8 @@ X<sub>o</sub> = S<sub>y</sub> / σ<sub>max</sub> = 43.9 / 12.86 = <b>3.41</b><br
 K = 1.12 σ<sub>max</sub> √(πa) = 1.12 × 12.86 × √(π × 0.04) = 5.10 ksi√in<br>
 X<sub>K</sub> = K<sub>IC</sub> / K = 18.6 / 5.10 = <b>3.64</b><br>
 X<sub>S</sub> = S<sub>f</sub> / σ<sub>max</sub> = 21.8 / 12.86 = <b>1.70</b>
+<p>We assumed an edge crack of depth 0.04 inches and a geometry correction factor of 1.12 for a simplified edge-crack approximation.</p>
+<br><p>We acchived the requimernts of X_o and X_K being greater than 2, and X_S being greater than 1.5</p>
 </div>
 
 <h4>Weight and Cost</h4>
@@ -141,13 +144,6 @@ Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
 <tr><td>Fatigue safety factor</td><td>≥ 1.5</td><td>4.22</td><td>1.70</td></tr>
 </table>
 
-| Requirement | Target |
-|:---|:---:|
-| Handle deflection at 600 in-lbf | ≥ 1 in |
-| Static safety factor X_o (yield, ductile material) | ≥ 2 |
-| Crack growth safety factor X_K (0.04 in edge crack) | ≥ 2 |
-| Fatigue safety factor X_S (T = ±600 in-lbf, 10⁵ cycles) | ≥ 1.5 |
-| Material | Low cost, machinable, recyclable, corrosion resistant |
 
 ---
 
