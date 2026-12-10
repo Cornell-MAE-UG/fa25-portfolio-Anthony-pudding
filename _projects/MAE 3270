@@ -110,7 +110,7 @@ c = h / 2 = 0.225 in<br>
 
 <h3>Material Selection</h3>
 <p>The baseline design failed to satisfy the minimum deflection and fracture safety factor requirements. To address these limitations, both the material and handle dimensions were modified while retaining the original 3/8-inch square drive and rectangular handle cross-section.</p>
-<p>7075 aluminum alloy was selected using the Granta EduPack database. Its Young's modulus is roughly one third that of steel, which allows the handle to reach the required deflection at stresses that satisfy the fatigue and fracture requirements. It also offers a fracture toughness high enough for the assumed 0.04 in crack, a low density, and a significantly lower material cost than the baseline M42 steel.</p>
+<p>7075-T73 aluminum alloy was selected using the Granta EduPack database. Its Young's modulus is roughly one third that of steel, which allows the handle to reach the required deflection at stresses that satisfy the fatigue and fracture requirements. It also offers a fracture toughness high enough for the assumed 0.04 in crack, a low density, and a significantly lower material cost than the baseline M42 steel.</p>
 
 <h4>Material Properties</h4>
 <table class="card-table">
@@ -162,11 +162,6 @@ X<sub>S</sub> = S<sub>f</sub> / σ<sub>max</sub> = 21.8 / 12.86 = <b>1.70</b>
 <p>I assumed an edge crack of depth 0.04 inches and a geometry correction factor of 1.12 for a simplified edge-crack approximation.</p>
 <br><p>I acchived the requimernts of X_o and X_K being greater than 2, and X_S being greater than 1.5</p>
 
-<h4>Weight and Cost</h4>
-<div class="eq-card">
-W = ρbhL = 0.101 × 1.75 × 0.40 × 24 = <b>1.70 lb</b><br>
-Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
-</div>
 
 <figure style="text-align: center; margin: 24px 0;">
 <img src="{{ '/assets/images/loadsandboundary.png' | relative_url }}" alt="Figure 5: Boundary and Loads" style="max-width: 100%; border-radius: 12px;">
@@ -190,37 +185,43 @@ Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
 <figcaption style="font-size: 14px; color: #5c6f6a;">Figure 8: Redesign FEM maximum normal stress contour</figcaption>
 </figure>
 
-<h4>Summary of Hand Calculation Results</h4>
+<h4>Summary of FEM Results</h4>
 <table class="card-table">
-<tr><th>Parameter</th><th>Calculated Result</th></tr>
-<tr><td>Applied force</td><td>25 lbf</td></tr>
-<tr><td>Maximum bending moment</td><td>600 in-lbf</td></tr>
-<tr><td>Second moment of area</td><td>0.009333 in<sup>4</sup></td></tr>
-<tr><td>Maximum normal stress</td><td>12.86 ksi</td></tr>
-<tr><td>Load-point deflection</td><td>1.20 in</td></tr>
-<tr><td>Static safety factor</td><td>3.41</td></tr>
-<tr><td>Crack growth safety factor</td><td>3.64</td></tr>
-<tr><td>Fatigue safety factor</td><td>1.70</td></tr>
-<tr><td>Weight</td><td>1.70 lb</td></tr>
-<tr><td>Material cost</td><td>$4.62</td></tr>
+<tr><th>Parameter</th><th>FEM Result</th></tr>
+<tr><td>Maximum normal stress</td><td>12.17 ksi</td></tr>
+<tr><td>Load-point deflection</td><td>1.51 in</td></tr>
 </table>
 
-
-<table class="card-table">
-<tr><th>Criterion</th><th>Requirement</th><th>Baseline</th><th>New Design</th></tr>
-<tr><td>Load-point deflection</td><td>≥ 1.00 in</td><td>0.421 in</td><td>1.20 in</td></tr>
-<tr><td>Static safety factor</td><td>≥ 2.0</td><td>10.4</td><td>3.41</td></tr>
-<tr><td>Crack growth safety factor</td><td>≥ 2.0</td><td>1.06</td><td>3.64</td></tr>
-<tr><td>Fatigue safety factor</td><td>≥ 1.5</td><td>4.22</td><td>1.70</td></tr>
-</table>
-
-
-
-
+<h4>Weight and Cost</h4>
 <div class="eq-card">
-S = δ / T<br>
-S<sub>baseline</sub> = 0.421 / 600 = 0.000702 in/(in·lbf)<br>
-S<sub>new design</sub> = 1.20 / 600<br>
-<b>S<sub>new design</sub> = 0.002000 in/(in·lbf)</b>
+W = ρbhL = 0.101 × 1.75 × 0.40 × 24 = <b>1.70 lb</b><br>
+Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
 </div>
 
+<h4>Weight, Cost and Environmental Summary</h4>
+<table class="card-table">
+<tr><th>Factor</th><th>Result</th></tr>
+<tr><td>Material</td><td>Aluminum 7075-T73</td></tr>
+<tr><td>Weight</td><td>1.71 lb</td></tr>
+<tr><td>Material cost</td><td>$4.92 (range $4.40–$4.92 at $2.57–$2.87/lb)</td></tr>
+<tr><td>Recyclable</td><td>Yes (recycle fraction in current supply: 34%)</td></tr>
+<tr><td>Machinability</td><td>Machining speed 270 sfm; hot forming excellent, weldability poor</td></tr>
+<tr><td>Fresh water corrosion resistance</td><td>Excellent</td></tr>
+<tr><td>Salt water corrosion resistance</td><td>Acceptable</td></tr>
+<tr><td>Stress corrosion cracking</td><td>Slightly susceptible (chloride environments)</td></tr>
+<tr><td>Embodied CO<sub>2</sub> (typical grade, 8.64–9.52 lb/lb)</td><td>≈ 14.8–16.3 lb CO<sub>2</sub>-eq for 1.71 lb</td></tr>
+</table>
+<p>7075-T73 is recyclable, although only 34% of current supply is recycled and the record does not mark it as functionally recyclable, so recycled material may be 
+downcycled to lower-grade alloys. Its fresh water corrosion resistance is good, which suits a hand tool, and the T73 temper was chosen for improved stress 
+corrosion resistance, rated slightly susceptible in chloride environments. Welding should be avoided because of stress corrosion cracking risk, but the handle is a 
+simple machined bar and needs no welding. The galvanic potential (−0.78 to −0.70 V) means aluminum can corrode where it contacts steel, which is relevant at the steel drive, 
+and Granta notes that aluminum mated against aluminum has limited galling resistance.</p>
+
+<h3>Reflection</h3>
+<table class="card-table">
+<tr><th>Question</th><th>Response</th></tr>
+<tr><td>1. What other environmental, economic, safety or aesthetic factors would you consider in a design you would manufacture and sell?</td><td>I would consider the time and cost to manufacture instead of just the cost of the raw material. I would also think about the shipping costs and smaller things like handle grips and packaging as well.</td></tr>
+<tr><td>2. What additional information, knowledge and skills would you need to fully design, cost and manufacture such a torque wrench?</td><td>I would need to learn the real indicator mechanism and how it is read and calibrated, stress concentrations and fatigue under variable loading, tolerance stack-up between the drive and handle, manufacturing processes such as CNC machining and heat treating, and metrology for calibrating torque. I would also need cost estimation, supply chain knowledge, and the relevant standards and certification requirements.</td></tr>
+<tr><td>3. Beyond Google searching and AI queries, how would you acquire the requisite knowledge and skills and where might you find needed information?</td><td>I would start with standards from ASTM, ISO and ASME, and with engineering handbooks such as Shigley's and the ASM Handbooks. I would talk to experienced engineers, machinists and quality technicians, and ask suppliers for material and process data. I would build and test prototypes, since measuring real wrenches teaches things no model does. I would also use professional societies, technical journals, and visits to a manufacturing facility.</td></tr>
+<tr><td>4. Why is lifelong learning essential for engineers, and how do you envision approaching it?</td><td>Materials, tools, software and regulations keep changing, and every new project brings problems that school never covered. An engineer who stops learning falls behind quickly. I plan to treat each project as a chance to learn something new, keep reading technical publications in my field, take courses or certifications when I need new skills, and stay close to experienced colleagues who can teach me what is not in textbooks.</td></tr>
+</table>
