@@ -78,10 +78,12 @@ c = h / 2 = 0.225 in<br>
 
 <figure style="text-align: center; margin: 24px 0;">
 <img src="{{ '/assets/images/Baseline-total-deformation.png' | relative_url }}" alt="Figure 1: FEM total deflection contour" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 1: FEM total deflection contour</figcaption>
 </figure>
 
 <figure style="text-align: center; margin: 24px 0;">
 <img src="{{ '/assets/images/baseline-normalstress.png' | relative_url }}" alt="Figure 2: FEM normal stress contour" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 2: FEM normal stress contour</figcaption>
 </figure>
 
 <h3 align="center"># 2. Redesign</h3>
@@ -127,6 +129,21 @@ X<sub>S</sub> = S<sub>f</sub> / σ<sub>max</sub> = 21.8 / 12.86 = <b>1.70</b>
 W = ρbhL = 0.101 × 1.75 × 0.40 × 24 = <b>1.70 lb</b><br>
 Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
 </div>
+
+<figure style="text-align: center; margin: 24px 0;">
+<img src="{{ '/assets/images/new-total-deformation.png' | relative_url }}" alt="Figure 3: Redesign FEM total deflection contour" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 3: Redesign FEM total deflection contour</figcaption>
+</figure>
+
+<figure style="text-align: center; margin: 24px 0;">
+<img src="{{ '/assets/images/new-normalstress.png' | relative_url }}" alt="Figure 4: Redesign FEM normal stress point" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 4: Redesign FEM normal stress point</figcaption>
+</figure>
+
+<figure style="text-align: center; margin: 24px 0;">
+<img src="{{ '/assets/images/maxcontour-plot.png' | relative_url }}" alt="Figure 5: Redesign FEM normal stress contour" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 5: Redesign FEM normal stress contour</figcaption>
+</figure>
 
 <h4>Summary of Hand Calculation Results</h4>
 <table class="card-table">
