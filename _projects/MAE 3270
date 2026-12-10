@@ -30,13 +30,22 @@ title: MAE 3270
 <p align="center"><sub>3/8 in drive · non-ratcheting · rated 600 in-lbf</sub></p>
 
 
-Final design:7075 aluminum, L = 24 in, h = 0.40 in, b = 1.75 in\
+Final design: 7075-T73 Aluminum, L = 24 in, h = 0.40 in, b = 1.75 in
 
-Hand <br>calculation gives **1.20 in** deflection, **X_o = 3.41, X_K = 3.64, X_S = 1.70**, **1.70 lb**, **$4.62**.
+<br>Hand calculation gives 1.20 in deflection, X_o = 3.41, X_K = 3.64, X_S = 1.70, 1.70 lb, $4.62.
 
----
+<h3 align="center"># 1. Baseline</h3>
 
-# 1. Design Requirements
+<table class="card-table">
+<tr><th>Parameters</th><th>Symbol</th><th>Numbers</th></tr>
+<tr><td>Material</td><td>≥N/A</td><td>M42 Steel</td></tr>
+<tr><td>Torque</td><td>≥T</td><td>600 in-ibf</td></tr>
+<tr><td>Handle Length</td><td>≥L</td><td>16 in</td></tr>
+<tr><td>Width</td><td>≥h</td><td>0.45 in</td></tr>
+<tr><td>Thickness</td><td>≥b</td><td>0.5 in</td></tr>
+<tr><td>Young's Modulus</td><td>≥E</td><td>32 * 10^6 psi</td></tr>
+<tr><td>Poisson's Ratio</td><td>≥v</td><td>0.29</td></tr>
+</table>
 
 <table class="card-table">
 <tr><th>Criterion</th><th>Requirement</th><th>Baseline</th><th>New Design</th></tr>
