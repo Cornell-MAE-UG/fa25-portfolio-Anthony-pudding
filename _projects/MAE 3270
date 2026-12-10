@@ -40,11 +40,11 @@ title: MAE 3270
 # 1. Design Requirements
 
 <table class="card-table">
-<tr><th>Criterion</th><th>Requirement</th><th>Baseline</th><th>Design A</th><th>Status</th></tr>
-<tr><td>Load-point deflection</td><td>≥ 1.00 in</td><td>0.421 in</td><td>1.20 in</td><td><span class="pill">Pass</span></td></tr>
-<tr><td>Static safety factor</td><td>≥ 2.0</td><td>10.4</td><td>3.41</td><td><span class="pill">Pass</span></td></tr>
-<tr><td>Crack growth safety factor</td><td>≥ 2.0</td><td>1.06</td><td>3.64</td><td><span class="pill">Pass</span></td></tr>
-<tr><td>Fatigue safety factor</td><td>≥ 1.5</td><td>4.22</td><td>1.70</td><td><span class="pill">Pass</span></td></tr>
+<tr><th>Criterion</th><th>Requirement</th><th>Baseline</th><th>New Design</th></tr>
+<tr><td>Load-point deflection</td><td>≥ 1.00 in</td><td>0.421 in</td><td>1.20 in</td></tr>
+<tr><td>Static safety factor</td><td>≥ 2.0</td><td>10.4</td><td>3.41</td></tr>
+<tr><td>Crack growth safety factor</td><td>≥ 2.0</td><td>1.06</td><td>3.64</td></tr>
+<tr><td>Fatigue safety factor</td><td>≥ 1.5</td><td>4.22</td><td>1.70</td></tr>
 </table>
 
 | Requirement | Target |
@@ -64,8 +64,8 @@ title: MAE 3270
 <div class="eq-card">
 S = δ / T<br>
 S<sub>baseline</sub> = 0.421 / 600 = 0.000702 in/(in·lbf)<br>
-S<sub>Design A</sub> = 1.20 / 600<br>
-<span class="big">S = 0.002000 in/(in·lbf)</span>
+S<sub>new design</sub> = 1.20 / 600<br>
+<b>S<sub>new design</sub> = 0.002000 in/(in·lbf)</b>
 </div>
 
 Design A is about 185% more sensitive than the baseline.
