@@ -94,9 +94,37 @@ c = h / 2 = 0.225 in<br>
 
 <br>For stress, the FEM stress was 6.0% higher than the hand value. Beam theory assumes a perfectly rigid fixed end and ignores the geometry of the drive, while the FEM includes the drive block, the partial clamp, and local stress disturbance at the junction. The part near the root being bigger would also have gotten use a clsoer value to the hand calculated value. 
 
-<br>For displacement, the FEM deflection was 10.5% larger than the hand value. The hand calculation assumes a rigid fixed end, but in the FEM the drive and the junction are compliant and the bar rotates slightly at the root, which adds tip deflection. Shear deformation was a negligible contribution.
+<br><br>For displacement, the FEM deflection was 10.5% larger than the hand value. The hand calculation assumes a rigid fixed end, but in the FEM the drive and the junction are compliant and the bar rotates slightly at the root, which adds tip deflection. Shear deformation was a negligible contribution.
 
 <h3 align="center"># 2. Redesign</h3>
+
+<figure style="text-align: center; margin: 24px 0;">
+<img src="{{ '/assets/images/CAD-1.png' | relative_url }}" alt="Figure 3: CAD Dimensions of the drive" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 3: CAD Dimensions of the drive</figcaption>
+</figure>
+
+<figure style="text-align: center; margin: 24px 0;">
+<img src="{{ '/assets/images/CAD2.png' | relative_url }}" alt="Figure 4: CAD Dimensions of the length" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 4: CAD Dimensions of the length</figcaption>
+</figure>
+
+<h3>Material Selection</h3>
+<p>The baseline design failed to satisfy the minimum deflection and fracture safety factor requirements. To address these limitations, both the material and handle dimensions were modified while retaining the original 3/8-inch square drive and rectangular handle cross-section.</p>
+<p>7075 aluminum alloy was selected using the Granta EduPack database. Its Young's modulus is roughly one third that of steel, which allows the handle to reach the required deflection at stresses that satisfy the fatigue and fracture requirements. It also offers a fracture toughness high enough for the assumed 0.04 in crack, a low density, and a significantly lower material cost than the baseline M42 steel.</p>
+
+<h4>Material Properties</h4>
+<table class="card-table">
+<tr><th>Property</th><th>Granta Range</th><th>Selected Value</th></tr>
+<tr><td>Young's modulus</td><td>10–10.5 Msi</td><td>10.25 Msi</td></tr>
+<tr><td>Poisson's ratio</td><td>0.33–0.343</td><td>0.3365</td></tr>
+<tr><td>Yield strength</td><td>43.9–65 ksi</td><td>43.9 ksi</td></tr>
+<tr><td>Tensile strength</td><td>56–74 ksi</td><td>56 ksi</td></tr>
+<tr><td>Fracture toughness</td><td>18.6–19.6 ksi√in</td><td>18.6 ksi√in</td></tr>
+<tr><td>Fatigue strength at 10<sup>7</sup> cycles (R = −1)</td><td>21.8–23.2 ksi</td><td>21.8 ksi</td></tr>
+<tr><td>Density</td><td>0.100–0.102 lb/in<sup>3</sup></td><td>0.101 lb/in<sup>3</sup></td></tr>
+<tr><td>Material price</td><td>$2.57–$2.87/lb</td><td>$2.72/lb</td></tr>
+</table>
+<p>Minimum values were selected for yield strength, tensile strength, fracture toughness and fatigue strength to keep the design conservative. Midpoint values were used for Young's modulus, density, poisson's ratio, and price. The 10<sup>7</sup>-cycle fatigue strength was used as a conservative stand-in for the required 10<sup>5</sup> cycles.</p>
 
 <h4>Maximum Normal Stress</h4>
 <div class="eq-card">
@@ -122,7 +150,7 @@ c = h / 2 = 0.200 in<br>
 δ = (25 × 24<sup>3</sup>) / (3 × 10,250,000 × 0.009333)<br>
 <b>δ = 1.20 in</b>
 </div>
-<p>We achieved our requirement of more than 1 in deflection</p>
+<p>I achieved our requirement of more than 1 in deflection</p>
 
 <h4>Safety Factors</h4>
 <div class="eq-card">
@@ -131,8 +159,8 @@ K = 1.12 σ<sub>max</sub> √(πa) = 1.12 × 12.86 × √(π × 0.04) = 5.10 ksi
 X<sub>K</sub> = K<sub>IC</sub> / K = 18.6 / 5.10 = <b>3.64</b><br>
 X<sub>S</sub> = S<sub>f</sub> / σ<sub>max</sub> = 21.8 / 12.86 = <b>1.70</b>
 </div>
-<p>We assumed an edge crack of depth 0.04 inches and a geometry correction factor of 1.12 for a simplified edge-crack approximation.</p>
-<br><p>We acchived the requimernts of X_o and X_K being greater than 2, and X_S being greater than 1.5</p>
+<p>I assumed an edge crack of depth 0.04 inches and a geometry correction factor of 1.12 for a simplified edge-crack approximation.</p>
+<br><p>I acchived the requimernts of X_o and X_K being greater than 2, and X_S being greater than 1.5</p>
 
 <h4>Weight and Cost</h4>
 <div class="eq-card">
@@ -141,18 +169,25 @@ Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
 </div>
 
 <figure style="text-align: center; margin: 24px 0;">
-<img src="{{ '/assets/images/new-total-deformation.png' | relative_url }}" alt="Figure 3: Redesign FEM total deflection contour" style="max-width: 100%; border-radius: 12px;">
-<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 3: Redesign FEM total deflection contour</figcaption>
+<img src="{{ '/assets/images/loadsandboundary.png' | relative_url }}" alt="Figure 5: Boundary and Loads" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 5: Boundary and Loads</figcaption>
+</figure>
+
+<p>I used a boundary of 0 displacement in the X, Y, and Z axis for the driver as that would be clamped and not moving when used as a wrench. I also applied the force at the end of the wrench as a point to help simplify the problem.</p>
+
+<figure style="text-align: center; margin: 24px 0;">
+<img src="{{ '/assets/images/new-total-deformation.png' | relative_url }}" alt="Figure 6: Redesign FEM total deflection contour" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 6: Redesign FEM total deflection contour</figcaption>
 </figure>
 
 <figure style="text-align: center; margin: 24px 0;">
-<img src="{{ '/assets/images/new-normalstress.png' | relative_url }}" alt="Figure 4: Redesign FEM normal stress point" style="max-width: 100%; border-radius: 12px;">
-<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 4: Redesign FEM normal stress point</figcaption>
+<img src="{{ '/assets/images/new-normalstress.png' | relative_url }}" alt="Figure 7: Redesign FEM normal stress point" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 7: Redesign FEM normal stress point</figcaption>
 </figure>
 
 <figure style="text-align: center; margin: 24px 0;">
-<img src="{{ '/assets/images/maxcontour-plot.png' | relative_url }}" alt="Figure 5: Redesign FEM normal stress contour" style="max-width: 100%; border-radius: 12px;">
-<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 5: Redesign FEM normal stress contour</figcaption>
+<img src="{{ '/assets/images/maxcontour-plot.png' | relative_url }}" alt="Figure 8: Redesign FEM normal stress contour" style="max-width: 100%; border-radius: 12px;">
+<figcaption style="font-size: 14px; color: #5c6f6a;">Figure 8: Redesign FEM maximum normal stress contour</figcaption>
 </figure>
 
 <h4>Summary of Hand Calculation Results</h4>
