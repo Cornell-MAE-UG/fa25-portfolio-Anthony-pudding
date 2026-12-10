@@ -47,29 +47,48 @@ Final design: 7075-T73 Aluminum, L = 24 in, h = 0.40 in, b = 1.75 in
 <tr><td>Poisson's Ratio</td><td>v</td><td>0.29</td></tr>
 </table>
 
-<h4>Applied Force</h4>
-<p>The applied force is calculated from the rated torque and the distance from the drive to the load point.</p>
+<br><h4>Applied Force</h4>
 <div class="eq-card">
 T = FL<br>
 F = T / L<br>
-F = 600 / 24<br>
-<b>F = 25 lbf</b>
+F = 600 / 16<br>
+<b>F = 37.5 lbf</b>
 </div>
 
 <h4>Maximum Normal Stress</h4>
-<p>The maximum bending moment occurs at the fixed end of the cantilever beam.</p>
+</div>
+<div class="eq-card">
+I = bh<sup>3</sup> / 12<br>
+I = (0.5 × 0.45<sup>3</sup>) / 12<br>
+<b>I = 0.0037969 in<sup>4</sup></b>
+</div>
+<div class="eq-card">
+σ<sub>max</sub> = M<sub>max</sub>c / I<br>
+c = h / 2 = 0.225 in<br>
+σ<sub>max</sub> = (600 × 0.225) / 0.0037969<br>
+<b>σ<sub>max</sub> = 35.6 ksi</b>
+</div>
+
+<h4>Load-Point Deflection</h4>
+<div class="eq-card">
+δ = FL<sup>3</sup> / (3EI)<br>
+δ = (37.5 × 16<sup>3</sup>) / (3 × 132,000,000 × 0.0037969)<br>
+<b>δ = 0.421 in</b>
+</div>
+
+<h3 align="center"># 2. Redesign</h3>
+
+<h4>Maximum Normal Stress</h4>
 <div class="eq-card">
 M<sub>max</sub> = FL<br>
 M<sub>max</sub> = 25 × 24<br>
 <b>M<sub>max</sub> = 600 in-lbf</b>
 </div>
-<p>For a rectangular cross-section, the second moment of area is:</p>
 <div class="eq-card">
 I = bh<sup>3</sup> / 12<br>
 I = (1.75 × 0.40<sup>3</sup>) / 12<br>
 <b>I = 0.009333 in<sup>4</sup></b>
 </div>
-<p>Using the flexure formula, the maximum normal stress is:</p>
 <div class="eq-card">
 σ<sub>max</sub> = M<sub>max</sub>c / I<br>
 c = h / 2 = 0.200 in<br>
@@ -78,7 +97,6 @@ c = h / 2 = 0.200 in<br>
 </div>
 
 <h4>Load-Point Deflection</h4>
-<p>The load-point deflection is calculated using the cantilever beam deflection equation for an end load.</p>
 <div class="eq-card">
 δ = FL<sup>3</sup> / (3EI)<br>
 δ = (25 × 24<sup>3</sup>) / (3 × 10,250,000 × 0.009333)<br>
@@ -86,7 +104,6 @@ c = h / 2 = 0.200 in<br>
 </div>
 
 <h4>Safety Factors</h4>
-<p>Each safety factor compares a material limit from Granta to the stress or stress intensity in the beam.</p>
 <div class="eq-card">
 X<sub>o</sub> = S<sub>y</sub> / σ<sub>max</sub> = 43.9 / 12.86 = <b>3.41</b><br>
 K = 1.12 σ<sub>max</sub> √(πa) = 1.12 × 12.86 × √(π × 0.04) = 5.10 ksi√in<br>
@@ -114,6 +131,7 @@ Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
 <tr><td>Weight</td><td>1.70 lb</td></tr>
 <tr><td>Material cost</td><td>$4.62</td></tr>
 </table>
+
 
 <table class="card-table">
 <tr><th>Criterion</th><th>Requirement</th><th>Baseline</th><th>New Design</th></tr>
