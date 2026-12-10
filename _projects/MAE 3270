@@ -3,117 +3,160 @@ layout: project
 title: MAE 3270
 ---
 
-# Horizontally Indicating Torque Wrench: Design Project (MAE 3270, Fall 2026)
+<h1 align="center">Horizontally Indicating Torque Wrench</h1>
+<h3 align="center">MAE 3270 · Fall 2026 · Design Project</h3>
+<p align="center"><sub>3/8 in drive · non-ratcheting · rated 600 in-lbf</sub></p>
 
-Design of a non-ratcheting, 3/8 in drive, horizontally indicating torque wrench rated for **600 in-lbf**. The project combines materials selection, stress analysis, fracture, fatigue, CAD and finite element analysis.
+<p align="center"><b>Worked with:</b> <i>[add partner name, or "worked individually"]</i></p>
 
-## Design requirements
+> [!IMPORTANT]
+> **Final design (Design A):** 7075 aluminum, uniform bar, **L = 24 in, h = 0.40 in, b = 1.75 in**.
+> Hand calculation gives **1.20 in** deflection, **X_o = 3.41, X_K = 3.64, X_S = 1.70**, **1.70 lb**, **$4.62**.
+
+---
+
+# 1. Design Requirements
 
 | Requirement | Target |
-|---|---|
+|:---|:---:|
 | Handle deflection at 600 in-lbf | ≥ 1 in |
-| Static safety factor (yield, ductile material) | X_o ≥ 2 |
-| Crack growth safety factor (0.04 in edge crack) | X_K ≥ 2 |
-| Fatigue safety factor (T = ±600 in-lbf, 10^5 cycles) | X_S ≥ 1.5 |
+| Static safety factor X_o (yield, ductile material) | ≥ 2 |
+| Crack growth safety factor X_K (0.04 in edge crack) | ≥ 2 |
+| Fatigue safety factor X_S (T = ±600 in-lbf, 10⁵ cycles) | ≥ 1.5 |
 | Material | Low cost, machinable, recyclable, corrosion resistant |
 
-## 1. Baseline design (M42 steel)
+---
 
-Cantilever model: F = T/L, I = bh³/12, δ = FL³/(3EI), σ = Mc/I, K = 1.12 σ √(πa).
+# 2. Baseline Design (M42 Steel)
+
+## 2.1 Model
+
+> [!NOTE]
+> Cantilever model: F = T/L, I = bh³/12, δ = FL³/(3EI), σ = Mc/I, K = 1.12 σ √(πa)
+
+## 2.2 Results
 
 | Quantity | Hand calculation | FEM (ANSYS) |
-|---|---|---|
-| Load point deflection | 0.421 in | _[fill in]_ |
-| Max normal stress | 35.56 ksi | _[fill in]_ |
+|:---|:---:|:---:|
+| Load point deflection | 0.421 in | *[fill in]* |
+| Max normal stress | 35.56 ksi | *[fill in]* |
 | X_o | 10.4 | |
-| X_K | 1.06 (fails) | |
+| X_K | 1.06 | |
 | X_S | 4.22 | |
 
-The baseline fails the deflection (0.421 in < 1 in) and crack growth (X_K = 1.06 < 2) requirements.
+> [!WARNING]
+> The baseline **fails** two requirements: deflection (0.421 in < 1 in) and crack growth (X_K = 1.06 < 2).
 
-**Baseline questions**
-1. _Stress comparison:_ _[write your answer after the FEM run]_
-2. _Displacement comparison:_ _[write your answer after the FEM run]_
+## 2.3 Questions
 
-## 2. Final design (Design A)
+| # | Question | Answer |
+|:-:|:---|:---|
+| 1 | How do FEM and hand-calculated maximum normal stress compare? If they differ, why? | *[write after FEM run]* |
+| 2 | How do FEM and hand-calculated displacements compare? If they differ, why? | *[write after FEM run]* |
 
-**Material:** 7075 aluminum alloy (properties from Granta EduPack).
+---
 
-**Geometry:** uniform rectangular handle
+# 3. Final Design (Design A)
+
+## 3.1 Geometry
 
 | Dimension | Value |
-|---|---|
+|:---|:---:|
 | Length L (drive center to load point) | **24 in** |
 | Width in the bending plane, h | **0.40 in** |
 | Thickness, b | **1.75 in** |
-| Drive | 3/8 in square, per the assignment figure |
-| Root fillet at drive junction | ~0.25 in |
+| Drive | 3/8 in square |
+| Root fillet at drive junction | ≈ 0.25 in |
 
-### Material properties used
+*[add CAD images showing all key dimensions]*
+
+## 3.2 Material: 7075 Aluminum
 
 | Property | Granta range | Value used |
-|---|---|---|
-| Young's modulus | 10 to 10.5 Msi | 10.25 Msi |
-| Poisson's ratio | 0.33 to 0.343 | 0.335 |
-| Yield strength | 43.9 to 65 ksi | 43.9 ksi (minimum) |
-| Fracture toughness K_IC | 18.6 to 19.6 ksi√in | 18.6 ksi√in (minimum) |
-| Fatigue strength (10^7 cycles, R = -1) | 21.8 to 23.2 ksi | 21.8 ksi (minimum, conservative for 10^5 cycles) |
-| Density | 0.100 to 0.102 lb/in³ | 0.101 lb/in³ |
-| Price | $2.57 to $2.87 /lb | $2.72 /lb |
+|:---|:---:|:---:|
+| Young's modulus | 10 – 10.5 Msi | 10.25 Msi |
+| Poisson's ratio | 0.33 – 0.343 | 0.335 |
+| Yield strength | 43.9 – 65 ksi | 43.9 ksi (min) |
+| Fracture toughness K_IC | 18.6 – 19.6 ksi√in | 18.6 ksi√in (min) |
+| Fatigue strength (10⁷ cycles, R = −1) | 21.8 – 23.2 ksi | 21.8 ksi (min) |
+| Density | 0.100 – 0.102 lb/in³ | 0.101 lb/in³ |
+| Price | $2.57 – $2.87 /lb | $2.72 /lb |
 
-### Hand calculations
+<sub>Minimum strength values are used as a conservative choice. The 10⁷-cycle fatigue strength is used as a conservative stand-in for the 10⁵-cycle requirement.</sub>
 
-1. Force at load point: F = M/L = 600 / 24 = **25 lbf**
-2. Moment of inertia: I = bh³/12 = 1.75 × 0.40³ / 12 = **0.009333 in⁴**
-3. Deflection: δ = FL³/(3EI) = 25 × 24³ / (3 × 10.25×10⁶ × 0.009333) = **1.20 in**
-4. Maximum stress: σ = Mc/I = 600 × 0.20 / 0.009333 = **12.86 ksi**
-5. Static: X_o = 43.9 / 12.86 = **3.41**
-6. Crack growth: K = 1.12 × 12.86 × √(π × 0.04) = 5.10 ksi√in, so X_K = 18.6 / 5.10 = **3.64**
-7. Fatigue: X_S = 21.8 / 12.86 = **1.70**
-8. Weight: 0.101 × 1.75 × 0.40 × 24 = **1.70 lb**
-9. Cost: 1.70 × $2.72 = **$4.62** (range $4.36 to $4.87)
+## 3.3 Hand Calculations
 
-### Results vs. requirements
+| Step | Quantity | Formula | Substitution | Result |
+|:-:|:---|:---|:---|:---:|
+| 1 | Force at load point | F = M/L | 600 / 24 | **25 lbf** |
+| 2 | Moment of inertia | I = bh³/12 | 1.75 × 0.40³ / 12 | **0.009333 in⁴** |
+| 3 | Deflection | δ = FL³/(3EI) | 25 × 24³ / (3 × 10.25×10⁶ × 0.009333) | **1.20 in** |
+| 4 | Maximum stress | σ = Mc/I | 600 × 0.20 / 0.009333 | **12.86 ksi** |
+| 5 | Static safety factor | X_o = S_y/σ | 43.9 / 12.86 | **3.41** |
+| 6 | Stress intensity | K = 1.12 σ √(πa) | 1.12 × 12.86 × √(π × 0.04) | **5.10 ksi√in** |
+| 7 | Crack growth safety factor | X_K = K_IC/K | 18.6 / 5.10 | **3.64** |
+| 8 | Fatigue safety factor | X_S = S_f/σ | 21.8 / 12.86 | **1.70** |
+| 9 | Weight | W = ρbhL | 0.101 × 1.75 × 0.40 × 24 | **1.70 lb** |
+| 10 | Cost | W × price | 1.70 × $2.72 | **$4.62** |
 
-| Requirement | Target | Hand calc | FEM |
-|---|---|---|---|
-| Deflection | ≥ 1 in | 1.20 in | _[fill in]_ |
-| X_o | ≥ 2 | 3.41 | _[fill in]_ |
-| X_K | ≥ 2 | 3.64 | _[fill in]_ |
-| X_S | ≥ 1.5 | 1.70 | _[fill in]_ |
-| Max normal stress | n/a | 12.86 ksi | _[fill in]_ |
+## 3.4 FEM Analysis
 
-| Economic and environmental | Value |
-|---|---|
+| Item | Description |
+|:---|:---|
+| CAD | Built in Fusion, imported into ANSYS *[add images]* |
+| Boundary condition | Clamped over the upper 0.4 in of the drive |
+| Load | Lateral force F = T/L = 25 lbf at the load point (equivalent to 600 in-lbf) |
+| Diagram | *[add load and BC diagram]* |
+| Contour plot | *[add maximum normal stress contour]* |
+
+## 3.5 Results vs. Requirements
+
+| Requirement | Target | Hand calc | FEM | Pass |
+|:---|:---:|:---:|:---:|:---:|
+| Deflection | ≥ 1 in | 1.20 in | *[fill in]* | ✅ (hand) |
+| X_o | ≥ 2 | 3.41 | *[fill in]* | ✅ (hand) |
+| X_K | ≥ 2 | 3.64 | *[fill in]* | ✅ (hand) |
+| X_S | ≥ 1.5 | 1.70 | *[fill in]* | ✅ (hand) |
+| Max normal stress | — | 12.86 ksi | *[fill in]* | — |
+
+> [!TIP]
+> Fatigue controls this design: X_S has the thinnest margin. If FEM shows a stress concentration at the drive junction, check X_S first.
+
+## 3.6 Economic and Environmental Summary
+
+| Factor | Value |
+|:---|:---:|
 | Weight | 1.70 lb |
-| Material cost | $4.62 |
-| Recyclable | _[from Granta]_ |
-| Fresh water corrosion resistance | _[from Granta]_ |
-| Machinability | _[from Granta]_ |
+| Material cost | $4.62 (range $4.36 – $4.87) |
+| Recyclable | *[from Granta]* |
+| Fresh water corrosion resistance | *[from Granta]* |
+| Machinability | *[from Granta]* |
 
-### FEM analysis
+## 3.7 Assumptions
 
-- **Model:** CAD built in Fusion, imported into ANSYS. _[add CAD images with all key dimensions]_
-- **Boundary conditions:** clamped over the upper 0.4 in of the drive.
-- **Loading:** lateral force F = T/L = 25 lbf at the load point (equivalent to 600 in-lbf). _[add load and BC diagram]_
-- **Results:** _[add contour plot of maximum normal stress, peak stress and load point deflection]_
-- **Discussion:** _[compare FEM to hand calculation, note any stress concentration at the root fillet and how it affects X_S, which has the thinnest margin at 1.70 against 1.5]_
+| # | Assumption |
+|:-:|:---|
+| 1 | Cantilever (Euler–Bernoulli) beam; shear deformation and drive flexibility neglected |
+| 2 | Peak stress is nominal; no stress concentration in the hand calculation |
+| 3 | Fatigue strength taken at 10⁷ cycles as a conservative value for 10⁵ cycles |
+| 4 | Load is a pure transverse force applied 24 in from the drive center |
 
-## 3. Design notes and assumptions
+---
 
-- Cantilever (Euler-Bernoulli) beam; shear deformation and drive flexibility are neglected in the hand calculation.
-- Peak stress is nominal; no stress concentration is included in the hand calculation.
-- The fatigue strength is the Granta 10^7-cycle minimum, used as a conservative stand-in for 10^5 cycles.
-- Fatigue controls the design, so the geometry was sized to meet X_S, with X_o and X_K well above their requirements.
+# 4. Reflection
 
-## 4. Reflection
+| # | Question | Response |
+|:-:|:---|:---|
+| 1 | What other environmental, economic, safety or aesthetic factors would you consider in a product you would manufacture and sell? | *[your answer]* |
+| 2 | What additional information, knowledge and skills would you need to fully design, cost and manufacture this wrench? | *[your answer]* |
+| 3 | Beyond Google and AI, how would you acquire that knowledge and where would you find it? | *[your answer]* |
+| 4 | Why is lifelong learning essential for engineers, and how will you approach it? | *[your answer]* |
 
-1. **Other factors to consider for a product:** _[your answer]_
-2. **Additional knowledge and skills needed:** _[your answer]_
-3. **How to acquire them:** _[your answer]_
-4. **Why lifelong learning matters:** _[your answer]_
+---
 
-## Files
+# 5. Files
 
-- `wrench_design.py`: hand-calculation design script (baseline validation and material sweep)
-- `uniform_design.py`: uniform-bar design search with Granta values
+| File | Description |
+|:---|:---|
+| `wrench_design.py` | Hand-calculation design script: baseline validation and material sweep |
+| `uniform_design.py` | Uniform-bar design search using Granta values |
