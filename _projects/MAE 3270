@@ -30,8 +30,9 @@ title: MAE 3270
 <p align="center"><sub>3/8 in drive · non-ratcheting · rated 600 in-lbf</sub></p>
 
 
-Final design:7075 aluminum, L = 24 in, h = 0.40 in, b = 1.75 in
-\Hand calculation gives **1.20 in** deflection, **X_o = 3.41, X_K = 3.64, X_S = 1.70**, **1.70 lb**, **$4.62**.
+Final design:7075 aluminum, L = 24 in, h = 0.40 in, b = 1.75 in\
+
+Hand <br>calculation gives **1.20 in** deflection, **X_o = 3.41, X_K = 3.64, X_S = 1.70**, **1.70 lb**, **$4.62**.
 
 ---
 
