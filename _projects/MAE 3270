@@ -202,14 +202,13 @@ Cost = W × price = 1.70 × $2.72 = <b>$4.62</b>
 <table class="card-table">
 <tr><th>Factor</th><th>Result</th></tr>
 <tr><td>Material</td><td>Aluminum 7075-T73</td></tr>
-<tr><td>Weight</td><td>1.71 lb</td></tr>
-<tr><td>Material cost</td><td>$4.92 (range $4.40–$4.92 at $2.57–$2.87/lb)</td></tr>
-<tr><td>Recyclable</td><td>Yes (recycle fraction in current supply: 34%)</td></tr>
+<tr><td>Weight</td><td>1.70 lb</td></tr>
+<tr><td>Material cost</td><td>$4.62</td></tr>
+<tr><td>Recyclable</td><td>Yes</td></tr>
 <tr><td>Machinability</td><td>Machining speed 270 sfm; hot forming excellent, weldability poor</td></tr>
-<tr><td>Fresh water corrosion resistance</td><td>Excellent</td></tr>
+<tr><td>Fresh water corrosion resistance</td><td>Good</td></tr>
 <tr><td>Salt water corrosion resistance</td><td>Acceptable</td></tr>
 <tr><td>Stress corrosion cracking</td><td>Slightly susceptible (chloride environments)</td></tr>
-<tr><td>Embodied CO<sub>2</sub> (typical grade, 8.64–9.52 lb/lb)</td><td>≈ 14.8–16.3 lb CO<sub>2</sub>-eq for 1.71 lb</td></tr>
 </table>
 <p>7075-T73 is recyclable, although only 34% of current supply is recycled and the record does not mark it as functionally recyclable, so recycled material may be 
 downcycled to lower-grade alloys. Its fresh water corrosion resistance is good, which suits a hand tool, and the T73 temper was chosen for improved stress 
@@ -221,7 +220,15 @@ and Granta notes that aluminum mated against aluminum has limited galling resist
 <table class="card-table">
 <tr><th>Question</th><th>Response</th></tr>
 <tr><td>1. What other environmental, economic, safety or aesthetic factors would you consider in a design you would manufacture and sell?</td><td>I would consider the time and cost to manufacture instead of just the cost of the raw material. I would also think about the shipping costs and smaller things like handle grips and packaging as well.</td></tr>
-<tr><td>2. What additional information, knowledge and skills would you need to fully design, cost and manufacture such a torque wrench?</td><td>I would need to learn the real indicator mechanism and how it is read and calibrated, stress concentrations and fatigue under variable loading, tolerance stack-up between the drive and handle, manufacturing processes such as CNC machining and heat treating, and metrology for calibrating torque. I would also need cost estimation, supply chain knowledge, and the relevant standards and certification requirements.</td></tr>
-<tr><td>3. Beyond Google searching and AI queries, how would you acquire the requisite knowledge and skills and where might you find needed information?</td><td>I would start with standards from ASTM, ISO and ASME, and with engineering handbooks such as Shigley's and the ASM Handbooks. I would talk to experienced engineers, machinists and quality technicians, and ask suppliers for material and process data. I would build and test prototypes, since measuring real wrenches teaches things no model does. I would also use professional societies, technical journals, and visits to a manufacturing facility.</td></tr>
-<tr><td>4. Why is lifelong learning essential for engineers, and how do you envision approaching it?</td><td>Materials, tools, software and regulations keep changing, and every new project brings problems that school never covered. An engineer who stops learning falls behind quickly. I plan to treat each project as a chance to learn something new, keep reading technical publications in my field, take courses or certifications when I need new skills, and stay close to experienced colleagues who can teach me what is not in textbooks.</td></tr>
+<tr><td>2. What additional information, knowledge and skills would you need to fully design, cost and manufacture such a 
+torque wrench?</td><td>I would need to learn how to use a CNC and also what kind of tolerances the wrench needs. I also need to know how to work and get the material,
+as I have never worked with that type of alumnium before.</td></tr>
+<tr><td>3. Beyond Google searching and AI queries, how would you acquire the requisite knowledge and skills and where might you 
+ind needed information?</td><td>I would acquire the information through reading textbooks and manuals that might have the information I need. I would
+also be able to learn how to use the CNC in cornell. Finally, I can also ask my teachers for help if I didn't know where to start looking.</td></tr>
+<tr><td>4. Why is lifelong learning essential for engineers, and how do you envision 
+approaching it?</td><td>Lifelong learning is essential for enginners becuase even if you stop learning, technology and advancements in engineering will never stop. Enginners
+need to know what the new best solution is for a problem in order to create the most optimal solution. That is what it means to be a great enginner. I envison
+learning for me as constantly working on new projects and learning new software. Seeking out new ideas and learning through the process of trying new things. As well as
+traditional ways like reading textbooks and learning from peers/teachers. Thank you for teaching thiss course, I had a wonderful time.</td></tr>
 </table>
